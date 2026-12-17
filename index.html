@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navya Pallela — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#0E081A',
+            lavenderSoft: '#150D26',
+            lavenderTint: '#22153D',
+            lavenderBorder: '#35225C',
+            plumDeep: '#FFFFFF',
+            plumMuted: '#C4B8D9',
+            purpleAccent: '#9D6BFF',
+            purpleHover: '#844DF7',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0E081A;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Clean subtle scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Translucent dark glassmorphism cards with delicate glowing violet borders */
+    .clean-card {
+      background-color: rgba(26, 17, 46, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(155, 107, 255, 0.25);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .clean-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(192, 132, 252, 0.55);
+      box-shadow: 0 18px 36px -12px rgba(124, 77, 255, 0.28);
+    }
+
+    /* Ambient dark violet radial glow */
+    .hero-ambient {
+      background:
+        radial-gradient(circle at 50% 28%, rgba(157, 107, 255, 0.16) 0%, transparent 62%),
+        #0E081A;
+      color: #FFFFFF;
+    }
+
+    .section-ambient {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(91, 44, 158, 0.2) 0%, transparent 65%),
+        #130B24;
+    }
+
+    /* Metallic Golden Paint vs Clean White transition for First Name */
+    .name-golden-paint {
+      color: #FDE08D;
+      text-shadow: 0 0 24px rgba(255, 215, 0, 0.42), 0 0 8px rgba(251, 191, 36, 0.28);
+      transition: color 0.55s ease, text-shadow 0.55s ease;
+    }
+    .name-white-revealed {
+      color: #FFFFFF;
+      text-shadow: none;
+      transition: color 0.45s ease, text-shadow 0.45s ease;
+    }
+    body.theme-editorial-light .name-white-revealed {
+      color: #261938;
+    }
+
+    /* Editorial Light Cream-Lavender Theme Override */
+    body.theme-editorial-light {
+      background-color: #FAF7FC;
+      color: #261938;
+    }
+    body.theme-editorial-light header {
+      background-color: rgba(250, 247, 252, 0.9);
+      border-color: #E6DCF2;
+    }
+    body.theme-editorial-light #nav-name,
+    body.theme-editorial-light h1,
+    body.theme-editorial-light h2,
+    body.theme-editorial-light h3,
+    body.theme-editorial-light #contact-email {
+      color: #261938;
+    }
+    body.theme-editorial-light .text-plumMuted {
+      color: #635378;
+    }
+    body.theme-editorial-light .hero-ambient {
+      background:
+        radial-gradient(circle at 50% 30%, rgba(192, 132, 252, 0.16) 0%, transparent 58%),
+        #FAF7FC;
+      border-color: #E6DCF2;
+    }
+    body.theme-editorial-light .section-ambient {
+      background: #F3EDF9;
+      border-color: #E6DCF2;
+    }
+    body.theme-editorial-light #experience,
+    body.theme-editorial-light footer {
+      background-color: #FAF7FC;
+      border-color: #E6DCF2;
+    }
+    body.theme-editorial-light .clean-card,
+    body.theme-editorial-light .themed-panel {
+      background-color: #FFFFFF;
+      border-color: #E4D7F5;
+      box-shadow: 0 12px 30px -12px rgba(91, 44, 158, 0.12);
+    }
+    body.theme-editorial-light .themed-pill {
+      background-color: #F3EDF9;
+      border-color: #DFCFFA;
+      color: #261938;
+    }
+
+    /* Theme 3: Rose Blush & Plum */
+    body.theme-rose-blush {
+      background-color: #FFF7F9;
+      color: #361926;
+    }
+    body.theme-rose-blush header {
+      background-color: rgba(255, 247, 249, 0.92);
+      border-color: #F5D5E0;
+    }
+    body.theme-rose-blush #nav-name,
+    body.theme-rose-blush h1,
+    body.theme-rose-blush h2,
+    body.theme-rose-blush h3,
+    body.theme-rose-blush #contact-email {
+      color: #361926;
+    }
+    body.theme-rose-blush .text-plumMuted { color: #784D60; }
+    body.theme-rose-blush .text-purpleAccent,
+    body.theme-rose-blush #hero-last-name { color: #C24B7A; }
+    body.theme-rose-blush .hero-ambient {
+      background: radial-gradient(circle at 50% 30%, rgba(236, 72, 153, 0.14) 0%, transparent 60%), #FFF7F9;
+      border-color: #F5D5E0;
+    }
+    body.theme-rose-blush .section-ambient { background: #FCECF1; border-color: #F5D5E0; }
+    body.theme-rose-blush #experience,
+    body.theme-rose-blush footer { background-color: #FFF7F9; border-color: #F5D5E0; }
+    body.theme-rose-blush .clean-card,
+    body.theme-rose-blush .themed-panel {
+      background-color: #FFFFFF;
+      border-color: #F3CBD9;
+      box-shadow: 0 12px 30px -12px rgba(194, 75, 122, 0.14);
+    }
+    body.theme-rose-blush .themed-pill { background-color: #FCECF1; border-color: #F2C4D4; color: #361926; }
+    body.theme-rose-blush .name-white-revealed { color: #361926; }
+
+    /* Theme 4: Emerald Midnight & Gold */
+    body.theme-emerald-midnight {
+      background-color: #061412;
+      color: #F3FAF8;
+    }
+    body.theme-emerald-midnight header {
+      background-color: rgba(6, 20, 18, 0.9);
+      border-color: #163B35;
+    }
+    body.theme-emerald-midnight .text-plumMuted { color: #A6C7C0; }
+    body.theme-emerald-midnight .text-purpleAccent,
+    body.theme-emerald-midnight #hero-last-name { color: #34D399; }
+    body.theme-emerald-midnight .hero-ambient {
+      background: radial-gradient(circle at 50% 28%, rgba(16, 185, 129, 0.16) 0%, transparent 62%), #061412;
+      border-color: #163B35;
+    }
+    body.theme-emerald-midnight .section-ambient { background: #0B1F1C; border-color: #163B35; }
+    body.theme-emerald-midnight #experience,
+    body.theme-emerald-midnight footer { background-color: #061412; border-color: #163B35; }
+    body.theme-emerald-midnight .clean-card,
+    body.theme-emerald-midnight .themed-panel {
+      background-color: rgba(13, 36, 32, 0.88);
+      border-color: rgba(52, 211, 153, 0.25);
+    }
+    body.theme-emerald-midnight .themed-pill { background-color: #0F2B26; border-color: rgba(52, 211, 153, 0.3); color: #ECFDF5; }
+
+    /* Theme 5: Peach & Sage Editorial */
+    body.theme-peach-sage {
+      background-color: #F9FAF7;
+      color: #223026;
+    }
+    body.theme-peach-sage header {
+      background-color: rgba(249, 250, 247, 0.92);
+      border-color: #DCE5D8;
+    }
+    body.theme-peach-sage #nav-name,
+    body.theme-peach-sage h1,
+    body.theme-peach-sage h2,
+    body.theme-peach-sage h3,
+    body.theme-peach-sage #contact-email {
+      color: #223026;
+    }
+    body.theme-peach-sage .text-plumMuted { color: #56695C; }
+    body.theme-peach-sage .text-purpleAccent,
+    body.theme-peach-sage #hero-last-name { color: #D97757; }
+    body.theme-peach-sage .hero-ambient {
+      background: radial-gradient(circle at 50% 30%, rgba(217, 119, 87, 0.14) 0%, transparent 60%), #F9FAF7;
+      border-color: #DCE5D8;
+    }
+    body.theme-peach-sage .section-ambient { background: #EFF4EC; border-color: #DCE5D8; }
+    body.theme-peach-sage #experience,
+    body.theme-peach-sage footer { background-color: #F9FAF7; border-color: #DCE5D8; }
+    body.theme-peach-sage .clean-card,
+    body.theme-peach-sage .themed-panel {
+      background-color: #FFFFFF;
+      border-color: #D7E2D2;
+      box-shadow: 0 12px 30px -12px rgba(56, 84, 64, 0.12);
+    }
+    body.theme-peach-sage .themed-pill { background-color: #FDF2ED; border-color: #F2D3C4; color: #223026; }
+    body.theme-peach-sage .name-white-revealed { color: #223026; }
+
+    /* Theme 6: Oceanic Sapphire & Pearl */
+    body.theme-oceanic-sapphire {
+      background-color: #081224;
+      color: #F1F6FF;
+    }
+    body.theme-oceanic-sapphire header {
+      background-color: rgba(8, 18, 36, 0.9);
+      border-color: #1B3159;
+    }
+    body.theme-oceanic-sapphire .text-plumMuted { color: #A8BDD9; }
+    body.theme-oceanic-sapphire .text-purpleAccent,
+    body.theme-oceanic-sapphire #hero-last-name { color: #60A5FA; }
+    body.theme-oceanic-sapphire .hero-ambient {
+      background: radial-gradient(circle at 50% 28%, rgba(59, 130, 246, 0.16) 0%, transparent 62%), #081224;
+      border-color: #1B3159;
+    }
+    body.theme-oceanic-sapphire .section-ambient { background: #0C1A33; border-color: #1B3159; }
+    body.theme-oceanic-sapphire #experience,
+    body.theme-oceanic-sapphire footer { background-color: #081224; border-color: #1B3159; }
+    body.theme-oceanic-sapphire .clean-card,
+    body.theme-oceanic-sapphire .themed-panel {
+      background-color: rgba(14, 29, 56, 0.88);
+      border-color: rgba(96, 165, 250, 0.25);
+    }
+    body.theme-oceanic-sapphire .themed-pill { background-color: #102242; border-color: rgba(96, 165, 250, 0.3); color: #F1F6FF; }
+
+    /* Theme 7: Dark Forest Green & Golden */
+    body.theme-forest-gold {
+      background-color: #071912;
+      color: #FAF6EC;
+    }
+    body.theme-forest-gold header {
+      background-color: rgba(7, 25, 18, 0.92);
+      border-color: #193D2E;
+    }
+    body.theme-forest-gold #nav-name,
+    body.theme-forest-gold h1,
+    body.theme-forest-gold h2,
+    body.theme-forest-gold h3,
+    body.theme-forest-gold #contact-email { color: #FAF6EC; }
+    body.theme-forest-gold .text-plumMuted { color: #C2D4C8; }
+    body.theme-forest-gold .text-purpleAccent,
+    body.theme-forest-gold #hero-last-name { color: #EAB308; }
+    body.theme-forest-gold .hero-ambient {
+      background: radial-gradient(circle at 50% 28%, rgba(234, 179, 8, 0.14) 0%, transparent 62%), #071912;
+      border-color: #193D2E;
+    }
+    body.theme-forest-gold .section-ambient { background: #0B241A; border-color: #193D2E; }
+    body.theme-forest-gold #experience,
+    body.theme-forest-gold footer { background-color: #071912; border-color: #193D2E; }
+    body.theme-forest-gold .clean-card,
+    body.theme-forest-gold .themed-panel {
+      background-color: rgba(13, 38, 28, 0.9);
+      border-color: rgba(234, 179, 8, 0.28);
+    }
+    body.theme-forest-gold .themed-pill { background-color: #103023; border-color: rgba(234, 179, 8, 0.35); color: #FEF9C3; }
+
+    /* Theme 8: Navy Blue & Warm Beige */
+    body.theme-navy-beige {
+      background-color: #0B192C;
+      color: #F5EFE6;
+    }
+    body.theme-navy-beige header {
+      background-color: rgba(11, 25, 44, 0.92);
+      border-color: #1E3656;
+    }
+    body.theme-navy-beige #nav-name,
+    body.theme-navy-beige h1,
+    body.theme-navy-beige h2,
+    body.theme-navy-beige h3,
+    body.theme-navy-beige #contact-email { color: #F5EFE6; }
+    body.theme-navy-beige .text-plumMuted { color: #D6CBB9; }
+    body.theme-navy-beige .text-purpleAccent,
+    body.theme-navy-beige #hero-last-name { color: #E6D5B8; }
+    body.theme-navy-beige .hero-ambient {
+      background: radial-gradient(circle at 50% 28%, rgba(230, 213, 184, 0.14) 0%, transparent 62%), #0B192C;
+      border-color: #1E3656;
+    }
+    body.theme-navy-beige .section-ambient { background: #10233D; border-color: #1E3656; }
+    body.theme-navy-beige #experience,
+    body.theme-navy-beige footer { background-color: #0B192C; border-color: #1E3656; }
+    body.theme-navy-beige .clean-card,
+    body.theme-navy-beige .themed-panel {
+      background-color: rgba(17, 36, 62, 0.9);
+      border-color: rgba(230, 213, 184, 0.26);
+    }
+    body.theme-navy-beige .themed-pill { background-color: #152C4C; border-color: rgba(230, 213, 184, 0.34); color: #F5EFE6; }
+    body.theme-navy-beige .name-white-revealed { color: #F5EFE6; }
+
+    /* Theme 9: Violet & Warm Beige */
+    body.theme-violet-beige {
+      background-color: #F7F1E8;
+      color: #2B173D;
+    }
+    body.theme-violet-beige header {
+      background-color: rgba(247, 241, 232, 0.92);
+      border-color: #E2D5C5;
+    }
+    body.theme-violet-beige #nav-name,
+    body.theme-violet-beige h1,
+    body.theme-violet-beige h2,
+    body.theme-violet-beige h3,
+    body.theme-violet-beige #contact-email { color: #2B173D; }
+    body.theme-violet-beige .text-plumMuted { color: #634F73; }
+    body.theme-violet-beige .text-purpleAccent,
+    body.theme-violet-beige #hero-last-name { color: #6D28D9; }
+    body.theme-violet-beige .hero-ambient {
+      background: radial-gradient(circle at 50% 30%, rgba(109, 40, 217, 0.12) 0%, transparent 60%), #F7F1E8;
+      border-color: #E2D5C5;
+    }
+    body.theme-violet-beige .section-ambient { background: #EFE6D8; border-color: #E2D5C5; }
+    body.theme-violet-beige #experience,
+    body.theme-violet-beige footer { background-color: #F7F1E8; border-color: #E2D5C5; }
+    body.theme-violet-beige .clean-card,
+    body.theme-violet-beige .themed-panel {
+      background-color: #FFFDF9;
+      border-color: #DFD1BE;
+      box-shadow: 0 12px 30px -12px rgba(43, 23, 61, 0.12);
+    }
+    body.theme-violet-beige .themed-pill { background-color: #F3E9FA; border-color: #D8B4FE; color: #2B173D; }
+    body.theme-violet-beige .name-white-revealed { color: #2B173D; }
+
+    /* Theme 10: Light Blue & Dark Blue */
+    body.theme-skyblue-navy {
+      background-color: #EFF6FF;
+      color: #0F2547;
+    }
+    body.theme-skyblue-navy header {
+      background-color: rgba(239, 246, 255, 0.92);
+      border-color: #BFDBFE;
+    }
+    body.theme-skyblue-navy #nav-name,
+    body.theme-skyblue-navy h1,
+    body.theme-skyblue-navy h2,
+    body.theme-skyblue-navy h3,
+    body.theme-skyblue-navy #contact-email { color: #0F2547; }
+    body.theme-skyblue-navy .text-plumMuted { color: #3B5984; }
+    body.theme-skyblue-navy .text-purpleAccent,
+    body.theme-skyblue-navy #hero-last-name { color: #1D4ED8; }
+    body.theme-skyblue-navy .hero-ambient {
+      background: radial-gradient(circle at 50% 30%, rgba(37, 99, 235, 0.13) 0%, transparent 60%), #EFF6FF;
+      border-color: #BFDBFE;
+    }
+    body.theme-skyblue-navy .section-ambient { background: #DBEAFE; border-color: #BFDBFE; }
+    body.theme-skyblue-navy #experience,
+    body.theme-skyblue-navy footer { background-color: #EFF6FF; border-color: #BFDBFE; }
+    body.theme-skyblue-navy .clean-card,
+    body.theme-skyblue-navy .themed-panel {
+      background-color: #FFFFFF;
+      border-color: #BFDBFE;
+      box-shadow: 0 12px 30px -12px rgba(15, 37, 71, 0.12);
+    }
+    body.theme-skyblue-navy .themed-pill { background-color: #E0F2FE; border-color: #93C5FD; color: #0F2547; }
+    body.theme-skyblue-navy .name-white-revealed { color: #0F2547; }
+
+    /* Theme 11: Royal Burgundy & Champagne Gold */
+    body.theme-burgundy-gold {
+      background-color: #1D0A12;
+      color: #FDF6F0;
+    }
+    body.theme-burgundy-gold header {
+      background-color: rgba(29, 10, 18, 0.92);
+      border-color: #421829;
+    }
+    body.theme-burgundy-gold .text-plumMuted { color: #DFC3CC; }
+    body.theme-burgundy-gold .text-purpleAccent,
+    body.theme-burgundy-gold #hero-last-name { color: #F5D08A; }
+    body.theme-burgundy-gold .hero-ambient {
+      background: radial-gradient(circle at 50% 28%, rgba(245, 208, 138, 0.14) 0%, transparent 62%), #1D0A12;
+      border-color: #421829;
+    }
+    body.theme-burgundy-gold .section-ambient { background: #260E18; border-color: #421829; }
+    body.theme-burgundy-gold #experience,
+    body.theme-burgundy-gold footer { background-color: #1D0A12; border-color: #421829; }
+    body.theme-burgundy-gold .clean-card,
+    body.theme-burgundy-gold .themed-panel {
+      background-color: rgba(43, 16, 28, 0.9);
+      border-color: rgba(245, 208, 138, 0.26);
+    }
+    body.theme-burgundy-gold .themed-pill { background-color: #361423; border-color: rgba(245, 208, 138, 0.34); color: #FDF6F0; }
+
+    /* Circular Profile Ring Frame */
+    .circle-profile-frame {
+      position: relative;
+      width: 268px;
+      height: 268px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .circle-profile-frame {
+        width: 296px;
+        height: 296px;
+      }
+    }
+    .circle-profile-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      padding: 3.5px;
+      background: conic-gradient(from 215deg, #FDE08D 0deg, #9D6BFF 140deg, rgba(157, 107, 255, 0.15) 260deg, #FDE08D 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .circle-profile-inner {
+      width: 248px;
+      height: 248px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: transparent;
+      box-shadow: 0 18px 42px -12px rgba(157, 107, 255, 0.38);
+    }
+    @media (min-width: 640px) {
+      .circle-profile-inner {
+        width: 274px;
+        height: 274px;
+      }
+    }
+    .circle-profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    /* Full-screen non-blocking interactive sprinkle canvas */
+    #sprinkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E081A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3D266B;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purpleAccent/30 selection:text-white">
+
+  <!-- INTERACTIVE EDGE-TO-CURSOR SPRINKLE SWARM CANVAS -->
+  <canvas id="sprinkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-[#0E081A]/88 backdrop-blur-md border-b border-lavenderBorder">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span id="nav-monogram" class="w-8 h-8 rounded-lg bg-lavenderTint text-purpleAccent font-serif font-bold text-lg flex items-center justify-center border border-purpleAccent/35 group-hover:bg-purpleAccent group-hover:text-white transition-colors shadow-[0_0_15px_rgba(157,107,255,0.2)]">
+          N
+        </span>
+        <span id="nav-name" class="font-serif font-semibold text-xl text-white tracking-tight">
+          Navya Pallela
+        </span>
+      </a>
+
+      <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium text-plumMuted">
+        <a href="#about" class="hover:text-purpleAccent transition-colors">About</a>
+        <a href="#work" class="hover:text-purpleAccent transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-purpleAccent transition-colors">Experience</a>
+        <a href="#contact" class="hover:text-purpleAccent transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. HERO SECTION -->
+    <section id="about" class="py-20 sm:py-28 px-5 sm:px-8 border-b border-lavenderBorder hero-ambient relative overflow-hidden">
+      <div id="hero-layout-container" class="max-w-3xl mx-auto text-center space-y-6 relative z-10 transition-all duration-300">
+        <!-- Optional Circular Profile Photo -->
+        <div id="hero-profile-wrapper" class="hidden shrink-0">
+          <div class="circle-profile-frame">
+            <span class="circle-profile-ring" aria-hidden="true"></span>
+            <div class="circle-profile-inner">
+              <img id="hero-profile-img" src="" alt="Profile Portrait" class="circle-profile-img" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Content Column -->
+        <div id="hero-text-column" class="space-y-6">
+          <div id="name-sparkle-anchor" class="inline-block py-1 relative">
+            <h1 class="font-serif font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1.02] tracking-tight" id="hero-headline">
+              <span id="hero-first-name" class="block name-golden-paint">Navya</span>
+              <span id="hero-last-name" class="block text-[#C084FC] italic font-semibold">Pallela</span>
+            </h1>
+          </div>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full themed-pill bg-[#1B1130] border border-purpleAccent/35 text-[#C084FC] text-[11px] font-semibold tracking-wider uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-purpleAccent animate-pulse"></span>
+            <span id="hero-status">2+ Yrs Experience • Open to Opportunities</span>
+            <span class="opacity-40">•</span>
+            <span id="hero-location" class="text-plumMuted font-medium normal-case">Chennai / Kakinada</span>
+          </div>
+
+          <p id="hero-role" class="text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-plumMuted">
+            ASSOCIATE SOFTWARE ENGINEER • JAVA &amp; SPRING BOOT
+          </p>
+
+          <p class="text-plumMuted text-sm sm:text-base leading-relaxed max-w-xl mx-auto" id="hero-bio">
+            Associate Software Engineer with 2 years of experience specializing in Java, Spring, and Spring Boot—developing and enhancing robust, scalable enterprise applications while continuously exploring Generative AI, Agentic AI, and Retrieval-Augmented Generation (RAG).
+          </p>
+
+          <div id="hero-cta-row" class="pt-2 flex flex-wrap items-center justify-center gap-3.5">
+            <a href="#work" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#7C4DFF] to-[#9D6BFF] hover:opacity-95 text-white text-sm font-semibold transition-all shadow-[0_10px_25px_-6px_rgba(124,77,255,0.45)]">
+              View My Projects
+            </a>
+            <a id="hero-resume-btn" href="#contact" class="px-6 py-3 rounded-xl themed-pill bg-[#1A112E] hover:bg-lavenderTint text-white border border-purpleAccent/35 text-sm font-semibold transition-colors">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SELECTED WORK / PROJECTS SECTION -->
+    <section id="work" class="py-16 sm:py-24 px-5 sm:px-8 border-b border-lavenderBorder section-ambient">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-purpleAccent mb-2">Portfolio</p>
+            <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-white">Selected Projects</h2>
+          </div>
+          <p class="text-sm text-plumMuted max-w-md">
+            Highlights of my recent work, case studies, and personal builds.
+          </p>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- 3. EXPERIENCE, EDUCATION & SKILLS SECTION -->
+    <section id="experience" class="py-16 sm:py-24 px-5 sm:px-8 border-b border-lavenderBorder bg-[#0E081A]">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div class="lg:col-span-7 reveal">
+          <p class="text-xs font-semibold uppercase tracking-widest text-purpleAccent mb-2">Background</p>
+          <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-white mb-8">Experience &amp; Education</h2>
+          <div id="timeline-list" class="space-y-6"></div>
+        </div>
+
+        <div class="lg:col-span-5 reveal">
+          <p class="text-xs font-semibold uppercase tracking-widest text-purpleAccent mb-2">Capabilities</p>
+          <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-white mb-8">Skills &amp; Tools</h2>
+
+          <div class="p-6 sm:p-7 rounded-2xl themed-panel bg-[#170E2B] border border-lavenderBorder space-y-6 shadow-[0_12px_32px_rgba(124,77,255,0.12)]">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-plumMuted mb-3">Core Skills</h3>
+              <div id="skills-list" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="pt-5 border-t border-lavenderBorder">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-plumMuted mb-2">Certifications &amp; Credentials</h3>
+              <p id="focus-text" class="text-sm text-plumMuted leading-relaxed">
+                Google Certified Partner Specialist: Gemini Enterprise Agent Development • Microsoft DevOps Solutions (AZ-400) • GitHub Copilot (GH-300) • ServiceNow Certified System Administrator • RAG &amp; Agentic AI Masterclass
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-24 px-5 sm:px-8 section-ambient">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <div class="p-8 sm:p-12 rounded-3xl themed-panel bg-[#170E2B]/90 backdrop-blur-md border border-purpleAccent/30 shadow-[0_20px_50px_-15px_rgba(124,77,255,0.28)] space-y-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-purpleAccent">Contact</p>
+          <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-white">Let’s Connect</h2>
+          <p class="text-plumMuted text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
+            I’m always happy to discuss new opportunities, collaborations, or freelance projects. Feel free to reach out directly.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a id="contact-email-btn" href="mailto:navyapallela7@gmail.com" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#9D6BFF] to-[#C084FC] hover:opacity-95 text-white text-sm font-semibold transition-all shadow-[0_10px_24px_-6px_rgba(157,107,255,0.45)]">
+              <span id="contact-email">navyapallela7@gmail.com</span>
+            </a>
+            <button onclick="copyEmailAddress()" class="px-5 py-3 rounded-xl themed-pill bg-[#0E081A] hover:bg-lavenderTint text-white border border-purpleAccent/35 text-sm font-semibold transition-colors cursor-pointer">
+              Copy Email
+            </button>
+          </div>
+
+          <div id="social-links-row" class="pt-4 flex flex-wrap items-center justify-center gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER WITH STATIC BOTTOM-RIGHT OWNER PORTAL KEY -->
+  <footer class="py-6 px-5 sm:px-8 bg-[#0E081A] border-t border-lavenderBorder text-xs text-plumMuted">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <span class="w-8 hidden sm:inline-block" aria-hidden="true"></span>
+      <span id="footer-copy" class="text-center flex-1">© 2026 Navya Pallela. All rights reserved.</span>
+      <button
+        onclick="openOwnerPortal()"
+        aria-label="Owner Portal"
+        title="Owner Portal"
+        class="w-8 h-8 rounded-full bg-[#1A112E] hover:bg-lavenderTint text-purpleAccent/75 hover:text-[#C084FC] border border-purpleAccent/30 flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       OWNER PORTAL PIN LOCK MODAL (PIN: 7320)
+       ========================================================================= -->
+  <div id="pin-modal-backdrop" class="fixed inset-0 z-50 hidden bg-[#07040E]/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-xs rounded-2xl bg-[#150D26] border border-purpleAccent/35 p-6 shadow-2xl text-center space-y-4">
+      <div class="w-11 h-11 rounded-full bg-lavenderTint border border-purpleAccent/40 text-[#C084FC] flex items-center justify-center mx-auto">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="font-serif font-semibold text-2xl text-white">Owner Access</h3>
+        <p class="text-xs text-plumMuted mt-1">Enter your 4-digit PIN to unlock the Owner Portal.</p>
+      </div>
+      <div class="space-y-2">
+        <input
+          type="password"
+          id="owner-pin-input"
+          maxlength="4"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          autocomplete="off"
+          onkeydown="if(event.key==='Enter') verifyOwnerPin()"
+          class="w-full px-4 py-2.5 rounded-xl bg-[#0E081A] text-white text-center text-lg tracking-[0.5em] font-semibold border border-lavenderBorder focus:outline-none focus:border-purpleAccent"
+        />
+        <p id="owner-pin-error" class="text-[11px] text-red-400 hidden">Incorrect PIN. Please try again.</p>
+      </div>
+      <div class="flex items-center gap-2.5 pt-1">
+        <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-[#0E081A] hover:bg-lavenderTint text-plumMuted hover:text-white border border-lavenderBorder text-xs font-semibold cursor-pointer">
+          Cancel
+        </button>
+        <button onclick="verifyOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#9D6BFF] to-[#C084FC] hover:opacity-95 text-white text-xs font-semibold cursor-pointer">
+          Unlock
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       OWNER PORTAL (SLIDE-OVER PANEL WITH FREE CLOUD DATABASE SYNC)
+       ========================================================================= -->
+  <div id="owner-portal-backdrop" class="fixed inset-0 z-50 hidden bg-[#07040E]/75 backdrop-blur-xs justify-end">
+    <div class="w-full max-w-xl bg-[#150D26] h-full shadow-2xl border-l border-purpleAccent/30 flex flex-col text-white">
+      
+      <!-- Portal Header -->
+      <div class="px-6 py-4 bg-[#1D1236] border-b border-lavenderBorder flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#C084FC] block">Owner Portal</span>
+          <h3 class="font-serif font-semibold text-2xl text-white">Edit Your Portfolio</h3>
+        </div>
+        <button onclick="closeOwnerPortal()" class="w-8 h-8 rounded-lg bg-[#0E081A] hover:bg-lavenderTint text-white border border-lavenderBorder flex items-center justify-center text-sm cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Portal Navigation Tabs -->
+      <div class="px-6 pt-3 bg-[#150D26] border-b border-lavenderBorder flex gap-2 overflow-x-auto text-xs font-semibold">
+        <button onclick="switchPortalTab('profile')" id="tab-btn-profile" class="portal-tab px-3.5 py-2.5 border-b-2 border-purpleAccent text-[#C084FC] whitespace-nowrap cursor-pointer">
+          1. Profile &amp; Photo
+        </button>
+        <button onclick="switchPortalTab('links')" id="tab-btn-links" class="portal-tab px-3.5 py-2.5 border-b-2 border-transparent text-plumMuted hover:text-white whitespace-nowrap cursor-pointer">
+          2. Links &amp; Resume
+        </button>
+        <button onclick="switchPortalTab('projects')" id="tab-btn-projects" class="portal-tab px-3.5 py-2.5 border-b-2 border-transparent text-plumMuted hover:text-white whitespace-nowrap cursor-pointer">
+          3. Projects
+        </button>
+        <button onclick="switchPortalTab('experience')" id="tab-btn-experience" class="portal-tab px-3.5 py-2.5 border-b-2 border-transparent text-plumMuted hover:text-white whitespace-nowrap cursor-pointer">
+          4. Experience &amp; Skills
+        </button>
+        <button onclick="switchPortalTab('cloud')" id="tab-btn-cloud" class="portal-tab px-3.5 py-2.5 border-b-2 border-transparent text-plumMuted hover:text-white whitespace-nowrap cursor-pointer">
+          5. Free Cloud DB
+        </button>
+      </div>
+
+      <!-- Portal Body (Scrollable Form Area) -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-5 text-sm">
+
+        <!-- TAB 1: PROFILE & PHOTO -->
+        <div id="portal-tab-profile" class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-[#1E1338] border border-purpleAccent/25 text-xs text-plumMuted leading-relaxed">
+            Replace any text below with your resume details. Everything updates live on your page.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-white mb-1">Full Name</label>
+              <input type="text" id="field-name" oninput="liveUpdateField('name', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-white mb-1">Location</label>
+              <input type="text" id="field-location" oninput="liveUpdateField('location', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-white mb-1">Headline / Role Title</label>
+              <input type="text" id="field-role" oninput="liveUpdateField('role', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-white mb-1">Availability Badge</label>
+              <input type="text" id="field-status" oninput="liveUpdateField('status', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1">Short About Bio</label>
+            <textarea id="field-bio" rows="3" oninput="liveUpdateField('bio', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1">Focus &amp; Interests (Skills Section)</label>
+            <textarea id="field-focus" rows="2" oninput="liveUpdateField('focus', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent resize-none"></textarea>
+          </div>
+
+          <!-- Interactive Sprinkle Effect & Theme Controls -->
+          <div class="p-4 rounded-xl bg-[#1E1338] border border-purpleAccent/25 space-y-3">
+            <div class="space-y-2.5 pb-3 border-b border-lavenderBorder/60">
+              <div class="flex items-center justify-between">
+                <label class="block text-xs font-semibold text-white">Profile Photo (Optional)</label>
+                <label class="inline-flex items-center gap-2 text-xs text-plumMuted cursor-pointer">
+                  <input type="checkbox" id="field-show-profile" onchange="liveUpdateProfileVisibility(this.checked)" class="accent-purpleAccent rounded cursor-pointer" />
+                  <span id="field-show-profile-label">Show Profile</span>
+                </label>
+              </div>
+              <div id="portal-profile-upload-controls" class="flex flex-wrap items-center gap-2.5 pt-1">
+                <label class="px-3 py-1.5 rounded-lg bg-[#0E081A] hover:bg-lavenderTint text-white border border-purpleAccent/35 text-xs font-medium cursor-pointer transition-colors">
+                  Upload Photo
+                  <input type="file" id="field-photo-file" accept="image/*" onchange="handleProfilePhotoUpload(event)" class="hidden" />
+                </label>
+                <input type="url" id="field-profile-url" placeholder="Or paste image URL..." oninput="liveUpdateProfilePhoto(this.value)" class="flex-1 min-w-[140px] px-3 py-1.5 rounded-lg bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent" />
+                <button type="button" id="btn-remove-photo" onclick="removeProfilePhoto()" class="hidden px-2.5 py-1.5 rounded-lg bg-[#0E081A] hover:bg-red-950/50 text-red-400 border border-red-500/30 text-xs font-medium cursor-pointer transition-colors">
+                  Remove
+                </button>
+              </div>
+
+              <!-- Interactive 1:1 Square Crop & Circular Sample Previewer -->
+              <div id="portal-cropper-box" class="hidden pt-3 mt-2 border-t border-lavenderBorder/50 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-[#C084FC]">Adjust &amp; Square-Crop Photo</span>
+                  <span class="text-[10px] text-plumMuted">Drag image or use sliders</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                  <div
+                    id="crop-stage"
+                    class="relative w-44 h-44 rounded-xl overflow-hidden bg-[#0E081A] border-2 border-purpleAccent/50 select-none touch-none cursor-grab active:cursor-grabbing shrink-0"
+                  >
+                    <canvas id="crop-preview-canvas" width="220" height="220" class="w-full h-full block"></canvas>
+                    <div class="pointer-events-none absolute inset-2 rounded-full border border-dashed border-[#FDE08D]/85 shadow-[0_0_0_9999px_rgba(14,8,26,0.42)]"></div>
+                  </div>
+
+                  <div class="flex-1 w-full space-y-2.5 text-xs">
+                    <div>
+                      <div class="flex justify-between text-[11px] text-plumMuted mb-1">
+                        <span>Zoom</span>
+                        <span id="crop-zoom-val">1.0x</span>
+                      </div>
+                      <input type="range" id="crop-zoom-slider" min="1" max="3" step="0.02" value="1" oninput="updateCropTransform()" class="w-full accent-purpleAccent cursor-pointer" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] text-plumMuted mb-1">
+                        <span>Horizontal (X)</span>
+                      </div>
+                      <input type="range" id="crop-x-slider" min="-150" max="150" step="1" value="0" oninput="updateCropTransform()" class="w-full accent-purpleAccent cursor-pointer" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-[11px] text-plumMuted mb-1">
+                        <span>Vertical (Y)</span>
+                      </div>
+                      <input type="range" id="crop-y-slider" min="-150" max="150" step="1" value="0" oninput="updateCropTransform()" class="w-full accent-purpleAccent cursor-pointer" />
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-1">
+                      <button type="button" onclick="resetCropTransform()" class="px-2.5 py-1.5 rounded-lg bg-[#0E081A] hover:bg-lavenderTint text-plumMuted hover:text-white border border-lavenderBorder text-[11px] font-medium cursor-pointer">
+                        Center
+                      </button>
+                      <button type="button" onclick="applyAndSaveSquareCrop()" class="flex-1 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#9D6BFF] to-[#C084FC] hover:opacity-95 text-white text-[11px] font-semibold cursor-pointer shadow-xs">
+                        Apply &amp; Save Square Crop
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-semibold text-white">Interactive Name Sparkles</label>
+              <label class="inline-flex items-center gap-2 text-xs text-plumMuted cursor-pointer">
+                <input type="checkbox" id="field-sprinkles-enabled" onchange="liveUpdateSprinkleSetting('enabled', this.checked)" class="accent-purpleAccent rounded cursor-pointer" />
+                <span>Enable Golden Sparkles</span>
+              </label>
+            </div>
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-semibold text-white">Golden Butterfly</label>
+              <label class="inline-flex items-center gap-2 text-xs text-plumMuted cursor-pointer">
+                <input type="checkbox" id="field-butterfly-enabled" onchange="liveUpdateButterflySetting(this.checked)" class="accent-purpleAccent rounded cursor-pointer" />
+                <span>Enable 1cm Butterfly</span>
+              </label>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-lavenderBorder/60">
+              <span class="text-xs text-plumMuted">Page Theme</span>
+              <select id="field-theme" onchange="liveUpdateTheme(this.value)" class="px-3 py-1.5 rounded-lg bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent">
+                <option value="dark-violet">Dark Violet &amp; Deep Indigo</option>
+                <option value="forest-gold">Dark Green &amp; Golden</option>
+                <option value="navy-beige">Navy Blue &amp; Beige</option>
+                <option value="violet-beige">Violet &amp; Beige</option>
+                <option value="skyblue-navy">Light Blue &amp; Dark Blue</option>
+                <option value="burgundy-gold">Royal Burgundy &amp; Champagne</option>
+                <option value="editorial-light">Cream &amp; Soft Lavender</option>
+                <option value="rose-blush">Rose Blush &amp; Plum</option>
+                <option value="emerald-midnight">Emerald Midnight &amp; Gold</option>
+                <option value="peach-sage">Peach &amp; Sage Editorial</option>
+                <option value="oceanic-sapphire">Oceanic Sapphire &amp; Pearl</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-lavenderBorder/60">
+              <span class="text-xs text-plumMuted">Owner Portal PIN</span>
+              <input type="text" id="field-owner-pin" maxlength="4" inputmode="numeric" oninput="liveUpdatePin(this.value)" class="w-24 px-3 py-1.5 rounded-lg bg-[#0E081A] text-white text-center tracking-widest border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent" />
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LINKS & RESUME -->
+        <div id="portal-tab-links" class="hidden space-y-4">
+          <div class="p-3.5 rounded-xl bg-[#1E1338] border border-purpleAccent/25 text-xs text-plumMuted leading-relaxed">
+            <strong class="text-white">Don’t have links ready yet?</strong> Leave any field blank! Blank links stay completely invisible on the front page until you add them later.
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1">Contact Email Address</label>
+            <input type="email" id="field-email" oninput="liveUpdateField('email', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1">Resume PDF / Google Drive Link (Optional)</label>
+            <input type="url" id="field-resume-link" placeholder="https://drive.google.com/..." oninput="liveUpdateLink('resume', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1">LinkedIn Profile URL (Optional)</label>
+            <input type="url" id="field-linkedin" placeholder="https://linkedin.com/in/..." oninput="liveUpdateLink('linkedin', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1">GitHub URL (Optional)</label>
+            <input type="url" id="field-github" placeholder="https://github.com/..." oninput="liveUpdateLink('github', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1">Behance / Dribbble / Phone URL (Optional)</label>
+            <input type="text" id="field-portfolio-social" placeholder="https://... or tel:+91..." oninput="liveUpdateLink('other', this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent" />
+          </div>
+        </div>
+
+        <!-- TAB 3: PROJECTS MANAGER -->
+        <div id="portal-tab-projects" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-plumMuted">Edit your projects below. Leave "Project Link" empty if you don't have a live link yet.</p>
+            <button onclick="addNewProject()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#9D6BFF] to-[#C084FC] hover:opacity-95 text-white text-xs font-semibold shrink-0 cursor-pointer">
+              + Add Project
+            </button>
+          </div>
+          <div id="portal-projects-list" class="space-y-4"></div>
+        </div>
+
+        <!-- TAB 4: EXPERIENCE & SKILLS -->
+        <div id="portal-tab-experience" class="hidden space-y-5">
+          <div>
+            <label class="block text-xs font-semibold text-white mb-1">Skills (Separate with commas)</label>
+            <textarea id="field-skills" rows="3" oninput="liveUpdateSkills(this.value)" class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder focus:outline-none focus:border-purpleAccent text-xs"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-lavenderBorder">
+            <span class="text-xs font-semibold text-white">Experience &amp; Education Entries</span>
+            <button onclick="addNewTimelineItem()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#9D6BFF] to-[#C084FC] hover:opacity-95 text-white text-xs font-semibold cursor-pointer">
+              + Add Entry
+            </button>
+          </div>
+          <div id="portal-timeline-list" class="space-y-4"></div>
+        </div>
+
+        <!-- TAB 5: FREE CLOUD DATABASE SYNC -->
+        <div id="portal-tab-cloud" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-[#1E1338] border border-purpleAccent/30 space-y-2 text-xs text-plumMuted leading-relaxed">
+            <div class="flex items-center justify-between">
+              <strong class="text-white text-sm">Live Global Database Sync (100% Free)</strong>
+              <span id="cloud-sync-badge" class="px-2.5 py-0.5 rounded-full bg-[#0E081A] border border-lavenderBorder text-[11px] font-semibold text-plumMuted">
+                Not Connected
+              </span>
+            </div>
+            <p>
+              Connect a free cloud database endpoint so whenever you change your <strong class="text-white">Theme, Photo, or Resume</strong> in this Owner Portal on your live website, <strong class="text-white">every recruiter and visitor immediately sees the update</strong> without re-uploading files!
+            </p>
+          </div>
+
+          <!-- Option 1: Instant 1-Click Free Cloud Storage -->
+          <div class="p-4 rounded-xl bg-[#1E1338] border border-lavenderBorder space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[#C084FC]">Option A: 1-Click Free Cloud Endpoint (Zero Signup)</span>
+              <button type="button" onclick="createInstantFreeCloudDB()" id="btn-create-cloud" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#9D6BFF] to-[#C084FC] hover:opacity-95 text-white text-xs font-semibold cursor-pointer shrink-0">
+                ⚡ Generate Free Cloud DB
+              </button>
+            </div>
+            <p class="text-[11px] text-plumMuted leading-relaxed">
+              Creates a free persistent cloud endpoint automatically and binds it to your portfolio. After generating, click <strong class="text-white">Download HTML File</strong> once so your live site remembers this endpoint forever.
+            </p>
+          </div>
+
+          <!-- Option 2: Firebase Realtime Database URL (Google Free Spark Plan) -->
+          <div class="p-4 rounded-xl bg-[#1E1338] border border-lavenderBorder space-y-3">
+            <span class="block text-xs font-bold text-white">Option B: Google Firebase Realtime Database URL (Free Forever)</span>
+            <p class="text-[11px] text-plumMuted leading-relaxed">
+              Create a free project at <span class="text-[#C084FC]">console.firebase.google.com</span> → <strong class="text-white">Realtime Database</strong> (Test Mode) and paste your database URL below (ending with <code class="text-[#FDE08D]">/portfolio.json</code>):
+            </p>
+            <input
+              type="url"
+              id="field-cloud-url"
+              placeholder="https://your-project-default-rtdb.firebaseio.com/portfolio.json"
+              oninput="liveUpdateCloudUrl(this.value)"
+              class="w-full px-3.5 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent"
+            />
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="pushToCloudDatabase(true)" class="flex-1 py-2 rounded-xl bg-[#0E081A] hover:bg-lavenderTint text-white border border-purpleAccent/40 text-xs font-semibold cursor-pointer">
+                ☁️ Push &amp; Publish to Cloud Now
+              </button>
+              <button type="button" onclick="pullFromCloudDatabase(true)" class="px-3.5 py-2 rounded-xl bg-[#0E081A] hover:bg-lavenderTint text-plumMuted hover:text-white border border-lavenderBorder text-xs font-semibold cursor-pointer">
+                ↻ Pull
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Portal Footer: Save & Download -->
+      <div class="px-6 py-4 bg-[#1D1236] border-t border-lavenderBorder flex flex-wrap items-center justify-between gap-3">
+        <button onclick="resetToDefault()" class="text-xs font-medium text-plumMuted hover:text-white underline cursor-pointer">
+          Reset Sample Data
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button onclick="saveAndClosePortal()" class="px-4 py-2.5 rounded-xl bg-[#0E081A] hover:bg-lavenderTint text-white border border-lavenderBorder text-xs font-semibold cursor-pointer">
+            Save &amp; Sync
+          </button>
+          <button onclick="exportPortfolioHTML()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#9D6BFF] to-[#C084FC] hover:opacity-95 text-white text-xs font-semibold shadow-sm cursor-pointer">
+            Download HTML File
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-lavenderTint border border-purpleAccent/40 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Saved!
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION LOGIC (DATA MODEL, CLOUD DB SYNC, SPRINKLES, BUTTERFLY & PORTAL)
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       1. PORTFOLIO STATE, PERSISTENT STORAGE & FREE CLOUD DATABASE SYNC
+       ========================================================================= */
+    const STORAGE_KEY = "navya_portfolio_data_v1";
+    const LEGACY_KEYS = [
+      "lavender_portfolio_data_v8",
+      "lavender_portfolio_data_v7",
+      "lavender_portfolio_data_v6",
+      "lavender_portfolio_data_v5",
+      "lavender_portfolio_data_v4",
+      "lavender_portfolio_data_v3"
+    ];
+
+    let isPortalUnlocked = false;
+    let cloudSyncTimer = null;
+
+    const defaultPortfolioData = {
+      name: "Navya Pallela",
+      role: "ASSOCIATE SOFTWARE ENGINEER • JAVA & SPRING BOOT",
+      location: "Chennai / Kakinada",
+      status: "2+ Yrs Experience • Open to Opportunities",
+      theme: "dark-violet",
+      ownerPin: "7320",
+      cloudDbUrl: "",
+      showProfile: false,
+      profilePhoto: "",
+      butterflyEnabled: true,
+      bio: "Associate Software Engineer with 2 years of experience specializing in Java, Spring, and Spring Boot—developing and enhancing robust, scalable enterprise applications while continuously exploring Generative AI, Agentic AI, and Retrieval-Augmented Generation (RAG).",
+      focus: "Google Certified Partner Specialist: Gemini Enterprise Agent Development • Microsoft Certified: DevOps Engineer Expert (AZ-400) • GitHub Copilot (GH-300) • ServiceNow Certified System Administrator • RAG vs AI Agents & Agentic AI Masterclass • Python Using AI Workshop.",
+      sprinkleSettings: {
+        enabled: true
+      },
+      email: "navyapallela7@gmail.com",
+      links: {
+        resume: "",
+        linkedin: "https://www.linkedin.com/in/navya-pallela",
+        github: "",
+        other: "tel:+918498891060"
+      },
+      skills: [
+        "Java",
+        "Spring Framework",
+        "Spring Boot",
+        "Spring MVC",
+        "JPA & Hibernate",
+        "Microservices",
+        "Spring Security",
+        "REST APIs",
+        "MySQL & SQL",
+        "Git & GitHub",
+        "Docker",
+        "Kubernetes Basics",
+        "CI/CD Pipelines",
+        "Linux & Shell Scripting",
+        "Apache Kafka",
+        "Redis Caching",
+        "JUnit & Mockito",
+        "Python",
+        "C",
+        "Core Java & OOP",
+        "Data Structures",
+        "AWS Cloud",
+        "ServiceNow",
+        "Postman",
+        "Generative AI & RAG",
+        "Agentic AI",
+        "Prompt Engineering",
+        "SDLC & Debugging"
+      ],
+      projects: [
+        {
+          title: "FLARE Application — Supply Chain Operations (FedEx)",
+          category: "Enterprise Logistics • Client: FedEx",
+          description: "Enhanced an enterprise-level Supply Chain Operations platform handling end-to-end Forward Logistics and Reverse Execution. Engineered REST APIs for item and lot management, supported warehouse inbound receiving and put-away workflows using layered Controller-Service-Repository architecture, and executed API validation via Postman.",
+          tags: "Java, Spring Boot, REST API, JPA, MySQL, Microservices, Spring Security",
+          url: ""
+        },
+        {
+          title: "Enterprise Gemini Agent & RAG Exploration",
+          category: "Generative & Agentic AI",
+          description: "Building on Google Gemini Enterprise Agent Development and RAG architecture principles to design modular, retrieval-augmented workflows that connect enterprise backend services with intelligent AI reasoning.",
+          tags: "Python, Generative AI, Agentic AI, RAG, Gemini",
+          url: ""
+        }
+      ],
+      timeline: [
+        {
+          period: "August 2024 — Present",
+          title: "Associate Software Engineer",
+          organization: "Accenture • Chennai",
+          details: "Contributing to the design, development, enhancement, and maintenance of enterprise applications using Java, Spring, and Spring Boot. Implementing clean Controller, Service, and Repository layers with robust exception handling, unit validation, Postman API testing, and full SDLC defect resolution."
+        },
+        {
+          period: "2020 — 2024",
+          title: "B.Tech — Computer Science and Engineering (CGPA: 8.07/10)",
+          organization: "Ideal Institute of Technology • Kakinada",
+          details: "Completed undergraduate engineering degree in Computer Science and Engineering with strong foundations in Core Java, Object-Oriented Programming, Data Structures, Database Management Systems, and Software Engineering."
+        },
+        {
+          period: "Industry Certifications",
+          title: "Cloud, DevOps, AI & Enterprise Platform Credentials",
+          organization: "Google • Microsoft • ServiceNow",
+          details: "Google Certified Partner Specialist (Gemini Enterprise Agent Development), Microsoft Certified: Designing and Implementing Microsoft DevOps Solutions (AZ-400), Microsoft GitHub Copilot (GH-300), and ServiceNow Certified System Administrator."
+        }
+      ]
+    };
+
+    let portfolioData = loadPortfolioData();
+
+    function loadPortfolioData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...defaultPortfolioData,
+            ...parsed,
+            sprinkleSettings: { ...defaultPortfolioData.sprinkleSettings, ...(parsed.sprinkleSettings || {}) },
+            links: { ...defaultPortfolioData.links, ...(parsed.links || {}) }
+          };
+        }
+        for (const oldKey of LEGACY_KEYS) {
+          const oldRaw = localStorage.getItem(oldKey);
+          if (oldRaw) {
+            const oldParsed = JSON.parse(oldRaw);
+            return {
+              ...defaultPortfolioData,
+              theme: oldParsed.theme || defaultPortfolioData.theme,
+              ownerPin: oldParsed.ownerPin || "7320",
+              showProfile: Boolean(oldParsed.showProfile && oldParsed.profilePhoto),
+              profilePhoto: oldParsed.profilePhoto || "",
+              butterflyEnabled: oldParsed.butterflyEnabled !== false
+            };
+          }
+        }
+      } catch (e) {
+        console.warn("Could not read saved portfolio data:", e);
+      }
+      return JSON.parse(JSON.stringify(defaultPortfolioData));
+    }
+
+    function persistData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+      } catch (e) {
+        console.warn("Could not save portfolio data:", e);
+      }
+      if (isPortalUnlocked && portfolioData.cloudDbUrl && portfolioData.cloudDbUrl.trim()) {
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => {
+          pushToCloudDatabase(false);
+        }, 900);
+      }
+    }
+
+    function normalizeCloudUrl(rawUrl) {
+      let url = (rawUrl || "").trim();
+      if (!url) return "";
+      if (url.includes("firebaseio.com") && !url.endsWith(".json")) {
+        url = url.replace(/\/+$/, "") + "/portfolio.json";
+      }
+      return url;
+    }
+
+    async function createInstantFreeCloudDB() {
+      const btn = document.getElementById("btn-create-cloud");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Creating...";
+      }
+      try {
+        const response = await fetch("https://jsonblob.com/api/jsonBlob", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(portfolioData)
+        });
+        const locationHeader = response.headers.get("Location") || response.headers.get("location");
+        if (response.ok && locationHeader) {
+          const secureUrl = locationHeader.replace(/^http:\/\//i, "https://");
+          portfolioData.cloudDbUrl = secureUrl;
+          document.getElementById("field-cloud-url").value = secureUrl;
+          updateCloudBadge(true);
+          persistData();
+          await pushToCloudDatabase(false);
+          showToast("Free Cloud DB connected! Click 'Download HTML File' once to lock it in.");
+        } else {
+          throw new Error("Could not create endpoint");
+        }
+      } catch (err) {
+        showToast("Auto-generator blocked by network. Paste a free Firebase Realtime DB URL below!");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "⚡ Generate Free Cloud DB";
+        }
+      }
+    }
+
+    function liveUpdateCloudUrl(val) {
+      portfolioData.cloudDbUrl = normalizeCloudUrl(val);
+      updateCloudBadge(Boolean(portfolioData.cloudDbUrl));
+      persistData();
+    }
+
+    function updateCloudBadge(connected) {
+      const badge = document.getElementById("cloud-sync-badge");
+      if (!badge) return;
+      if (connected) {
+        badge.textContent = "● Cloud Connected";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-[11px] font-semibold text-emerald-300";
+      } else {
+        badge.textContent = "Not Connected";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-[#0E081A] border border-lavenderBorder text-[11px] font-semibold text-plumMuted";
+      }
+    }
+
+    async function pushToCloudDatabase(notify = true) {
+      const url = normalizeCloudUrl(portfolioData.cloudDbUrl);
+      if (!url) {
+        if (notify) showToast("Enter or generate a Free Cloud DB URL first");
+        return;
+      }
+      try {
+        const res = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(portfolioData)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        updateCloudBadge(true);
+        if (notify) showToast("Published live to Cloud Database for all visitors!");
+      } catch (e) {
+        if (notify) showToast("Cloud sync failed—check DB rules or URL");
+      }
+    }
+
+    async function pullFromCloudDatabase(notify = false) {
+      const url = normalizeCloudUrl(portfolioData.cloudDbUrl);
+      if (!url) return;
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && typeof remote === "object" && remote.name) {
+          portfolioData = {
+            ...portfolioData,
+            ...remote,
+            cloudDbUrl: url,
+            sprinkleSettings: { ...portfolioData.sprinkleSettings, ...(remote.sprinkleSettings || {}) },
+            links: { ...portfolioData.links, ...(remote.links || {}) }
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+          renderPortfolio();
+          if (isPortalUnlocked) populatePortalFields();
+          if (notify) showToast("Synced latest data from Cloud Database!");
+        }
+      } catch (e) {
+        console.warn("Cloud pull skipped:", e);
+      }
+    }
+
+    /* =========================================================================
+       2. EDGE-RESTING TO CURSOR/TOUCH GATHERING SPRINKLES ENGINE
+       ========================================================================= */
+    const sprinkleState = {
+      active: false,
+      x: 0,
+      y: 0,
+      particles: [],
+      letterOffsets: [],
+      width: 0,
+      height: 0,
+      lastMoveTime: 0
+    };
+
+    const SPRINKLE_PALETTE = [
+      "#FFD700",
+      "#FDE68A",
+      "#FBBF24",
+      "#FFFBEB",
+      "#F59E0B"
+    ];
+
+    function sampleNameLetterOffsets(count) {
+      const headlineEl = document.getElementById("hero-headline");
+      const firstEl = document.getElementById("hero-first-name");
+      if (!headlineEl || !firstEl) return [];
+
+      const hRect = headlineEl.getBoundingClientRect();
+      const w = Math.max(Math.ceil(hRect.width), 160);
+      const h = Math.max(Math.ceil(hRect.height), 80);
+
+      const offCanvas = document.createElement("canvas");
+      offCanvas.width = w;
+      offCanvas.height = h;
+      const octx = offCanvas.getContext("2d");
+      if (!octx) return [];
+
+      octx.clearRect(0, 0, w, h);
+      octx.textAlign = "center";
+      octx.textBaseline = "middle";
+      octx.fillStyle = "#FFFFFF";
+
+      if (firstEl.textContent.trim()) {
+        const r = firstEl.getBoundingClientRect();
+        const cs = window.getComputedStyle(firstEl);
+        const fontStyle = cs.fontStyle || "normal";
+        const fontWeight = cs.fontWeight || "700";
+        const fontSize = cs.fontSize || "56px";
+        const fontFamily = cs.fontFamily || "'Cormorant Garamond', Georgia, serif";
+        octx.font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`;
+        const cx = (r.left - hRect.left) + r.width / 2;
+        const cy = (r.top - hRect.top) + r.height / 2;
+        octx.fillText(firstEl.textContent.trim(), cx, cy);
+      }
+
+      const imgData = octx.getImageData(0, 0, w, h).data;
+      const letterPixels = [];
+      for (let py = 0; py < h; py += 1) {
+        for (let px = 0; px < w; px += 1) {
+          if (imgData[(py * w + px) * 4 + 3] > 128) {
+            letterPixels.push({ dx: px, dy: py });
+          }
+        }
+      }
+
+      if (letterPixels.length === 0) return [];
+
+      const offsets = [];
+      const step = letterPixels.length / count;
+      for (let i = 0; i < count; i++) {
+        const idx = Math.floor((i * step + ((i * 31) % Math.max(1, Math.floor(step * 0.75)))) % letterPixels.length);
+        const pt = letterPixels[idx];
+        offsets.push({ dx: pt.dx, dy: pt.dy });
+      }
+      return offsets;
+    }
+
+    function updateNameHomePositions() {
+      const headlineEl = document.getElementById("hero-headline");
+      if (!headlineEl || !sprinkleState.particles.length || !sprinkleState.letterOffsets.length) return;
+      const hRect = headlineEl.getBoundingClientRect();
+      const total = sprinkleState.particles.length;
+      for (let i = 0; i < total; i++) {
+        const off = sprinkleState.letterOffsets[i % sprinkleState.letterOffsets.length];
+        sprinkleState.particles[i].homeX = hRect.left + off.dx;
+        sprinkleState.particles[i].homeY = hRect.top + off.dy;
+      }
+    }
+
+    function initSprinkles() {
+      const canvas = document.getElementById("sprinkle-canvas");
+      if (!canvas) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sprinkleState.width = window.innerWidth;
+      sprinkleState.height = window.innerHeight;
+      canvas.width = sprinkleState.width * dpr;
+      canvas.height = sprinkleState.height * dpr;
+
+      const ctx = canvas.getContext("2d");
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = sprinkleState.width < 640 ? 150 : 210;
+      sprinkleState.letterOffsets = sampleNameLetterOffsets(count);
+
+      const headlineEl = document.getElementById("hero-headline");
+      const hRect = headlineEl
+        ? headlineEl.getBoundingClientRect()
+        : { left: sprinkleState.width / 2 - 110, top: 180 };
+
+      const existing = sprinkleState.particles;
+      const nextParticles = [];
+
+      for (let i = 0; i < count; i++) {
+        const off = sprinkleState.letterOffsets[i] || { dx: (i % 15) * 14, dy: Math.floor(i / 15) * 10 };
+        const homeX = hRect.left + off.dx;
+        const homeY = hRect.top + off.dy;
+        const prev = existing[i];
+        const orbitAngle = (i / count) * Math.PI * 2 + (i % 13) * 0.53;
+        const radialSpread = 4 + Math.pow(((i * 29) % 100) / 100, 0.72) * 26;
+
+        nextParticles.push({
+          x: prev ? prev.x : homeX,
+          y: prev ? prev.y : homeY,
+          vx: prev ? prev.vx : 0,
+          vy: prev ? prev.vy : 0,
+          homeX,
+          homeY,
+          orbitAngle,
+          orbitRadius: radialSpread,
+          orbitSpeed: (i % 2 === 0 ? 1 : -1) * (0.006 + (i % 6) * 0.0014),
+          spring: 0.016 + (i % 7) * 0.0018,
+          friction: 0.86 + (i % 4) * 0.01,
+          radius: 0.85 + (i % 4) * 0.22,
+          alpha: 0.85 + (i % 4) * 0.05,
+          color: SPRINKLE_PALETTE[i % SPRINKLE_PALETTE.length],
+          phase: i * 0.41
+        });
+      }
+
+      sprinkleState.particles = nextParticles;
+    }
+
+    function bindSprinkleEvents() {
+      window.addEventListener("mousemove", (e) => {
+        sprinkleState.x = e.clientX;
+        sprinkleState.y = e.clientY;
+        sprinkleState.active = true;
+        sprinkleState.lastMoveTime = performance.now();
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", () => {
+        sprinkleState.active = false;
+      });
+
+      window.addEventListener("blur", () => {
+        sprinkleState.active = false;
+      });
+
+      window.addEventListener("scroll", () => {
+        updateNameHomePositions();
+      }, { passive: true });
+
+      window.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          sprinkleState.x = e.touches[0].clientX;
+          sprinkleState.y = e.touches[0].clientY;
+          sprinkleState.active = true;
+          sprinkleState.lastMoveTime = performance.now();
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          sprinkleState.x = e.touches[0].clientX;
+          sprinkleState.y = e.touches[0].clientY;
+          sprinkleState.active = true;
+          sprinkleState.lastMoveTime = performance.now();
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", () => {
+        sprinkleState.lastMoveTime = performance.now();
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        initSprinkles();
+      });
+    }
+
+    function animateSprinklesLoop(now) {
+      const canvas = document.getElementById("sprinkle-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, sprinkleState.width, sprinkleState.height);
+
+      if (!portfolioData.sprinkleSettings.enabled) {
+        requestAnimationFrame(animateSprinklesLoop);
+        return;
+      }
+
+      if (sprinkleState.active && sprinkleState.lastMoveTime > 0 && (now - sprinkleState.lastMoveTime >= 3000)) {
+        sprinkleState.active = false;
+        sprinkleState.lastMoveTime = 0;
+      }
+
+      const firstEl = document.getElementById("hero-first-name");
+      if (firstEl) {
+        if (sprinkleState.active) {
+          firstEl.classList.remove("name-golden-paint");
+          firstEl.classList.add("name-white-revealed");
+        } else {
+          firstEl.classList.remove("name-white-revealed");
+          firstEl.classList.add("name-golden-paint");
+        }
+      }
+
+      if (!sprinkleState.active) {
+        updateNameHomePositions();
+      }
+
+      const t = now * 0.001;
+      const particles = sprinkleState.particles;
+
+      if (sprinkleState.active) {
+        const glow = ctx.createRadialGradient(
+          sprinkleState.x, sprinkleState.y, 1,
+          sprinkleState.x, sprinkleState.y, 32
+        );
+        glow.addColorStop(0, "rgba(255, 215, 0, 0.22)");
+        glow.addColorStop(0.6, "rgba(245, 158, 11, 0.07)");
+        glow.addColorStop(1, "rgba(255, 215, 0, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(sprinkleState.x, sprinkleState.y, 32, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.orbitAngle += p.orbitSpeed;
+
+        let targetX, targetY;
+        if (sprinkleState.active) {
+          const swirlX = Math.cos(p.orbitAngle) * p.orbitRadius;
+          const swirlY = Math.sin(p.orbitAngle) * p.orbitRadius;
+          targetX = sprinkleState.x + swirlX;
+          targetY = sprinkleState.y + swirlY;
+        } else {
+          targetX = p.homeX;
+          targetY = p.homeY;
+        }
+
+        const ax = (targetX - p.x) * p.spring;
+        const ay = (targetY - p.y) * p.spring;
+        p.vx = (p.vx + ax) * p.friction;
+        p.vy = (p.vy + ay) * p.friction;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        const distFromLetter = Math.hypot(p.x - p.homeX, p.y - p.homeY);
+        const liftFactor = sprinkleState.active
+          ? Math.min(1, 0.25 + distFromLetter / 22)
+          : Math.min(1, distFromLetter / 18);
+
+        if (liftFactor > 0.03) {
+          ctx.globalAlpha = p.alpha * liftFactor * (0.85 + 0.15 * Math.sin(t * 2.5 + p.phase));
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      updateAndDrawButterfly(ctx, now);
+
+      requestAnimationFrame(animateSprinklesLoop);
+    }
+
+    /* =========================================================================
+       2B. 1 CM GOLDEN BUTTERFLY & EDGE LEAVES 3-SECOND REST ENGINE
+       ========================================================================= */
+    const butterflyState = {
+      initialized: false,
+      x: 120,
+      y: 160,
+      targetX: 260,
+      targetY: 220,
+      angle: 0,
+      wingPhase: 0,
+      mode: "flying",
+      restStartTime: 0,
+      nextRestTime: 0,
+      edgeSide: "right",
+      perchX: 0,
+      perchY: 0,
+      floraAlpha: 0,
+      trail: []
+    };
+
+    function pickNextFlightTarget(w, h) {
+      const margin = 48;
+      butterflyState.targetX = margin + Math.random() * Math.max(60, w - margin * 2);
+      butterflyState.targetY = 80 + Math.random() * Math.max(120, h - 160);
+    }
+
+    function pickEdgePerchSpot(w, h) {
+      butterflyState.edgeSide = Math.random() < 0.5 ? "left" : "right";
+      const safeY = 120 + Math.random() * Math.max(140, h - 240);
+      butterflyState.perchY = safeY;
+      butterflyState.perchX = butterflyState.edgeSide === "left" ? 26 : Math.max(48, w - 26);
+      butterflyState.targetX = butterflyState.perchX;
+      butterflyState.targetY = butterflyState.perchY;
+      butterflyState.mode = "approaching_edge";
+    }
+
+    function drawRealisticLeaf(ctx, lx, ly, length, width, angle, baseColor, tipColor) {
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(angle);
+
+      const leafGrad = ctx.createLinearGradient(0, 0, length, 0);
+      leafGrad.addColorStop(0, baseColor);
+      leafGrad.addColorStop(0.65, tipColor);
+      leafGrad.addColorStop(1, "#BEF264");
+
+      ctx.fillStyle = leafGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(length * 0.28, -width, length * 0.72, -width * 0.75, length, 0);
+      ctx.bezierCurveTo(length * 0.72, width * 0.75, length * 0.28, width, 0, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+      ctx.lineWidth = 0.65;
+      ctx.beginPath();
+      ctx.moveTo(1.5, 0);
+      ctx.lineTo(length * 0.85, 0);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawEdgeLeaves(ctx, x, y, side, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      if (side === "right") ctx.scale(-1, 1);
+
+      ctx.strokeStyle = "#4D7C5B";
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-26, 16);
+      ctx.quadraticCurveTo(-8, 8, 6, -1);
+      ctx.stroke();
+
+      drawRealisticLeaf(ctx, -18, 12, 13, 4.4, -0.62, "#15803D", "#4ADE80");
+      drawRealisticLeaf(ctx, -13, 10, 12, 4.0, 0.52, "#166534", "#22C55E");
+      drawRealisticLeaf(ctx, -6, 6, 13.5, 4.5, -0.45, "#15803D", "#86EFAC");
+      drawRealisticLeaf(ctx, -1, 3, 11.5, 3.8, 0.42, "#16A34A", "#A3E635");
+      drawRealisticLeaf(ctx, 3, 0, 12, 4.2, -0.18, "#22C55E", "#BEF264");
+
+      ctx.restore();
+    }
+
+    function updateAndDrawButterfly(ctx, now) {
+      if (portfolioData.butterflyEnabled === false) return;
+      const w = sprinkleState.width || window.innerWidth;
+      const h = sprinkleState.height || window.innerHeight;
+
+      if (!butterflyState.initialized) {
+        butterflyState.initialized = true;
+        butterflyState.x = Math.min(w * 0.25, 140);
+        butterflyState.y = 140;
+        pickNextFlightTarget(w, h);
+        butterflyState.nextRestTime = now + 5500;
+      }
+
+      if (butterflyState.mode === "flying" && now >= butterflyState.nextRestTime) {
+        pickEdgePerchSpot(w, h);
+      }
+
+      const dx = butterflyState.targetX - butterflyState.x;
+      const dy = butterflyState.targetY - butterflyState.y;
+      const dist = Math.hypot(dx, dy);
+
+      if (butterflyState.mode === "flying") {
+        const desiredAngle = Math.atan2(dy, dx) + Math.sin(now * 0.003) * 0.35;
+        let diff = desiredAngle - butterflyState.angle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        butterflyState.angle += diff * 0.055;
+
+        const speed = 1.45;
+        butterflyState.x += Math.cos(butterflyState.angle) * speed;
+        butterflyState.y += Math.sin(butterflyState.angle) * speed;
+        butterflyState.wingPhase += 0.24;
+
+        if (dist < 38) {
+          pickNextFlightTarget(w, h);
+        }
+        butterflyState.floraAlpha = Math.max(0, butterflyState.floraAlpha - 0.03);
+      } else if (butterflyState.mode === "approaching_edge") {
+        butterflyState.floraAlpha = Math.min(1, butterflyState.floraAlpha + 0.045);
+        const desiredAngle = Math.atan2(dy, dx);
+        let diff = desiredAngle - butterflyState.angle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        butterflyState.angle += diff * 0.09;
+
+        const speed = Math.max(0.7, Math.min(1.6, dist * 0.04));
+        butterflyState.x += Math.cos(butterflyState.angle) * speed;
+        butterflyState.y += Math.sin(butterflyState.angle) * speed;
+        butterflyState.wingPhase += 0.22;
+
+        if (dist < 6) {
+          butterflyState.x = butterflyState.perchX;
+          butterflyState.y = butterflyState.perchY;
+          butterflyState.mode = "resting";
+          butterflyState.restStartTime = now;
+        }
+      } else if (butterflyState.mode === "resting") {
+        butterflyState.floraAlpha = Math.min(1, butterflyState.floraAlpha + 0.06);
+        butterflyState.wingPhase += 0.045;
+
+        if (now - butterflyState.restStartTime >= 3000) {
+          butterflyState.mode = "flying";
+          butterflyState.nextRestTime = now + 6500 + Math.random() * 2500;
+          pickNextFlightTarget(w, h);
+        }
+      }
+
+      if (butterflyState.mode !== "resting" && Math.random() < 0.55) {
+        butterflyState.trail.push({
+          x: butterflyState.x + (Math.random() - 0.5) * 14,
+          y: butterflyState.y + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35 + 0.12,
+          life: 1,
+          size: 0.75 + Math.random() * 1.1,
+          color: Math.random() < 0.65 ? "#FDE047" : "#FFFBEB"
+        });
+      }
+
+      for (let i = butterflyState.trail.length - 1; i >= 0; i--) {
+        const sp = butterflyState.trail[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= 0.022;
+        if (sp.life <= 0) {
+          butterflyState.trail.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = sp.life * 0.9;
+        ctx.fillStyle = sp.color;
+        ctx.shadowColor = "rgba(255, 215, 0, 0.7)";
+        ctx.shadowBlur = 5;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawEdgeLeaves(
+        ctx,
+        butterflyState.perchX,
+        butterflyState.perchY,
+        butterflyState.edgeSide,
+        butterflyState.floraAlpha
+      );
+
+      const flap = butterflyState.mode === "resting"
+        ? 0.65 + 0.28 * Math.sin(butterflyState.wingPhase)
+        : 0.35 + 0.65 * Math.abs(Math.sin(butterflyState.wingPhase));
+
+      ctx.save();
+      ctx.translate(butterflyState.x, butterflyState.y);
+      ctx.rotate(butterflyState.angle + Math.PI / 2);
+
+      ctx.shadowColor = "rgba(255, 215, 0, 0.5)";
+      ctx.shadowBlur = 10;
+
+      [-1, 1].forEach((side) => {
+        ctx.save();
+        ctx.scale(side * flap, 1);
+
+        const wingGrad = ctx.createRadialGradient(2, -3, 2, 8, -6, 19);
+        wingGrad.addColorStop(0, "rgba(255, 251, 235, 0.95)");
+        wingGrad.addColorStop(0.5, "rgba(253, 224, 71, 0.78)");
+        wingGrad.addColorStop(0.82, "rgba(245, 158, 11, 0.45)");
+        wingGrad.addColorStop(1, "rgba(253, 230, 138, 0.16)");
+        ctx.fillStyle = wingGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, -2);
+        ctx.bezierCurveTo(10, -17, 21, -13, 18, -1);
+        ctx.bezierCurveTo(16, 4, 6, 4, 0, 1);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(255, 251, 235, 0.78)";
+        [[11, -13], [16, -9], [17, -3], [14, 1]].forEach(([sx, sy]) => {
+          ctx.beginPath();
+          ctx.arc(sx, sy, 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const hindGrad = ctx.createRadialGradient(2, 3, 1, 6, 7, 14);
+        hindGrad.addColorStop(0, "rgba(253, 224, 71, 0.85)");
+        hindGrad.addColorStop(0.65, "rgba(245, 158, 11, 0.5)");
+        hindGrad.addColorStop(1, "rgba(253, 230, 138, 0.16)");
+        ctx.fillStyle = hindGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, 1);
+        ctx.bezierCurveTo(11, 2, 15, 11, 8, 14);
+        ctx.bezierCurveTo(3, 15, 1, 9, 0, 4);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(253, 230, 138, 0.72)";
+        [[11, 6], [11, 11], [6, 13]].forEach(([sx, sy]) => {
+          ctx.beginPath();
+          ctx.arc(sx, sy, 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.strokeStyle = "rgba(255, 251, 235, 0.45)";
+        ctx.lineWidth = 0.65;
+        ctx.beginPath();
+        ctx.moveTo(1, -1);
+        ctx.lineTo(13, -7);
+        ctx.stroke();
+
+        ctx.restore();
+      });
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(120, 53, 15, 0.9)";
+      ctx.beginPath();
+      ctx.ellipse(0, 1, 1.2, 6.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(253, 230, 138, 0.8)";
+      ctx.lineWidth = 0.7;
+      ctx.beginPath();
+      ctx.moveTo(-0.5, -5);
+      ctx.quadraticCurveTo(-3, -10, -4.5, -10.5);
+      ctx.moveTo(0.5, -5);
+      ctx.quadraticCurveTo(3, -10, 4.5, -10.5);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       3. FRONT-END PORTFOLIO RENDERING
+       ========================================================================= */
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyThemeClass() {
+      const themeClasses = [
+        "theme-editorial-light",
+        "theme-rose-blush",
+        "theme-emerald-midnight",
+        "theme-peach-sage",
+        "theme-oceanic-sapphire",
+        "theme-forest-gold",
+        "theme-navy-beige",
+        "theme-violet-beige",
+        "theme-skyblue-navy",
+        "theme-burgundy-gold"
+      ];
+      document.body.classList.remove(...themeClasses);
+      if (portfolioData.theme && portfolioData.theme !== "dark-violet") {
+        document.body.classList.add(`theme-${portfolioData.theme}`);
+      }
+    }
+
+    function renderPortfolio() {
+      applyThemeClass();
+
+      const heroContainer = document.getElementById("hero-layout-container");
+      const heroTextCol = document.getElementById("hero-text-column");
+      const heroBio = document.getElementById("hero-bio");
+      const heroCtaRow = document.getElementById("hero-cta-row");
+      const profileWrapper = document.getElementById("hero-profile-wrapper");
+      const profileImg = document.getElementById("hero-profile-img");
+
+      if (profileWrapper && profileImg && heroContainer && heroTextCol) {
+        const photoSrc = (portfolioData.profilePhoto || "").trim();
+        if (portfolioData.showProfile && photoSrc) {
+          profileImg.src = photoSrc;
+          profileWrapper.classList.remove("hidden");
+          heroContainer.className = "max-w-5xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-14 text-center md:text-left relative z-10 transition-all duration-300";
+          heroTextCol.className = "space-y-5 flex-1 flex flex-col items-center md:items-start";
+          if (heroBio) heroBio.className = "text-plumMuted text-sm sm:text-base leading-relaxed max-w-xl mx-auto md:mx-0";
+          if (heroCtaRow) heroCtaRow.className = "pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3.5";
+        } else {
+          profileWrapper.classList.add("hidden");
+          profileImg.removeAttribute("src");
+          heroContainer.className = "max-w-3xl mx-auto text-center space-y-6 relative z-10 transition-all duration-300";
+          heroTextCol.className = "space-y-6 flex flex-col items-center";
+          if (heroBio) heroBio.className = "text-plumMuted text-sm sm:text-base leading-relaxed max-w-xl mx-auto";
+          if (heroCtaRow) heroCtaRow.className = "pt-2 flex flex-wrap items-center justify-center gap-3.5";
+        }
+      }
+
+      const fullName = portfolioData.name.trim() || "Your Name";
+      const initials = fullName.charAt(0).toUpperCase();
+      document.title = `${fullName} — Portfolio`;
+
+      const nameParts = fullName.split(/\s+/);
+      const firstName = nameParts[0] || "Your";
+      const lastName = nameParts.slice(1).join(" ") || "";
+
+      document.getElementById("nav-monogram").textContent = initials;
+      document.getElementById("nav-name").textContent = fullName;
+      document.getElementById("hero-first-name").textContent = firstName;
+      const lastNameEl = document.getElementById("hero-last-name");
+      lastNameEl.textContent = lastName;
+      lastNameEl.style.display = lastName ? "block" : "none";
+      requestAnimationFrame(() => {
+        sprinkleState.letterOffsets = sampleNameLetterOffsets(sprinkleState.particles.length || 150);
+        updateNameHomePositions();
+        sprinkleState.particles.forEach(p => {
+          p.x = p.homeX;
+          p.y = p.homeY;
+          p.vx = 0;
+          p.vy = 0;
+        });
+      });
+
+      document.getElementById("hero-role").textContent = portfolioData.role;
+      document.getElementById("hero-location").textContent = portfolioData.location;
+      document.getElementById("hero-status").textContent = portfolioData.status;
+      document.getElementById("hero-bio").textContent = portfolioData.bio;
+      document.getElementById("focus-text").textContent = portfolioData.focus;
+      document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${fullName}. All rights reserved.`;
+
+      const resumeBtn = document.getElementById("hero-resume-btn");
+      if (portfolioData.links.resume && portfolioData.links.resume.trim()) {
+        resumeBtn.href = portfolioData.links.resume.trim();
+        resumeBtn.target = "_blank";
+        resumeBtn.rel = "noopener noreferrer";
+        resumeBtn.textContent = "View Resume";
+      } else {
+        resumeBtn.href = "#contact";
+        resumeBtn.removeAttribute("target");
+        resumeBtn.removeAttribute("rel");
+        resumeBtn.textContent = "Get in Touch";
+      }
+
+      const projectsGrid = document.getElementById("projects-grid");
+      projectsGrid.innerHTML = portfolioData.projects.map((proj, index) => {
+        const tagList = (proj.tags || "")
+          .split(",")
+          .map(t => t.trim())
+          .filter(Boolean);
+        const hasUrl = proj.url && proj.url.trim().length > 0;
+
+        return `
+          <article class="clean-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full themed-pill bg-lavenderTint border border-purpleAccent/30 text-[#C084FC] text-xs font-semibold">
+                  ${escapeHTML(proj.category || "Project")}
+                </span>
+                <span class="text-xs text-plumMuted font-serif italic">0${index + 1}</span>
+              </div>
+              <h3 class="font-serif font-semibold text-2xl text-white leading-snug">
+                ${escapeHTML(proj.title)}
+              </h3>
+              <p class="text-sm text-plumMuted leading-relaxed">
+                ${escapeHTML(proj.description)}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-lavenderBorder/80 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${tagList.map(tag => `
+                  <span class="px-2.5 py-1 rounded-lg themed-pill bg-[#0E081A] border border-lavenderBorder text-plumMuted text-xs font-medium">
+                    ${escapeHTML(tag)}
+                  </span>
+                `).join("")}
+              </div>
+
+              ${hasUrl ? `
+                <a href="${escapeHTML(proj.url.trim())}" target="_blank" rel="noopener noreferrer"
+                   class="text-xs font-semibold text-[#C084FC] hover:text-white inline-flex items-center gap-1 transition-colors">
+                  View Project <span>↗</span>
+                </a>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const timelineList = document.getElementById("timeline-list");
+      timelineList.innerHTML = portfolioData.timeline.map(item => `
+        <div class="p-5 sm:p-6 rounded-2xl themed-panel bg-[#170E2B] border border-lavenderBorder space-y-2 shadow-[0_8px_24px_rgba(124,77,255,0.08)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#C084FC] bg-lavenderTint border border-purpleAccent/25 px-3 py-1 rounded-full">
+              ${escapeHTML(item.period)}
+            </span>
+            <span class="text-xs font-medium text-plumMuted">
+              ${escapeHTML(item.organization)}
+            </span>
+          </div>
+          <h3 class="font-serif font-semibold text-xl text-white pt-1">
+            ${escapeHTML(item.title)}
+          </h3>
+          <p class="text-sm text-plumMuted leading-relaxed">
+            ${escapeHTML(item.details)}
+          </p>
+        </div>
+      `).join("");
+
+      const skillsList = document.getElementById("skills-list");
+      skillsList.innerHTML = portfolioData.skills.map(skill => `
+        <span class="px-3.5 py-1.5 rounded-xl themed-pill bg-[#0E081A] border border-purpleAccent/30 text-white text-xs font-medium shadow-2xs">
+          ${escapeHTML(skill)}
+        </span>
+      `).join("");
+
+      const emailClean = (portfolioData.email || "").trim() || "hello@example.com";
+      document.getElementById("contact-email").textContent = emailClean;
+      document.getElementById("contact-email-btn").href = `mailto:${emailClean}`;
+
+      const socialRow = document.getElementById("social-links-row");
+      const socialItems = [
+        { label: "LinkedIn", url: portfolioData.links.linkedin },
+        { label: "GitHub", url: portfolioData.links.github },
+        { label: "Resume", url: portfolioData.links.resume },
+        { label: "Phone / Contact", url: portfolioData.links.other }
+      ].filter(s => s.url && s.url.trim().length > 0);
+
+      if (socialItems.length > 0) {
+        socialRow.classList.remove("hidden");
+        socialRow.innerHTML = socialItems.map(s => `
+          <a href="${escapeHTML(s.url.trim())}" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2 rounded-xl themed-pill bg-[#0E081A] hover:bg-lavenderTint border border-purpleAccent/30 text-xs font-semibold text-white transition-colors">
+            ${escapeHTML(s.label)} ↗
+          </a>
+        `).join("");
+      } else {
+        socialRow.innerHTML = "";
+        socialRow.classList.add("hidden");
+      }
+    }
+
+    /* =========================================================================
+       4. OWNER PORTAL PIN LOCK & LIVE EDITING
+       ========================================================================= */
+    function openOwnerPortal() {
+      if (!isPortalUnlocked) {
+        const pinBackdrop = document.getElementById("pin-modal-backdrop");
+        const pinInput = document.getElementById("owner-pin-input");
+        const pinError = document.getElementById("owner-pin-error");
+        pinInput.value = "";
+        pinError.classList.add("hidden");
+        pinBackdrop.classList.remove("hidden");
+        pinBackdrop.classList.add("flex");
+        setTimeout(() => pinInput.focus(), 60);
+        return;
+      }
+      populatePortalFields();
+      const backdrop = document.getElementById("owner-portal-backdrop");
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    function closePinModal() {
+      const pinBackdrop = document.getElementById("pin-modal-backdrop");
+      pinBackdrop.classList.add("hidden");
+      pinBackdrop.classList.remove("flex");
+    }
+
+    function verifyOwnerPin() {
+      const entered = (document.getElementById("owner-pin-input").value || "").trim();
+      const expected = String(portfolioData.ownerPin || "7320").trim();
+      const pinError = document.getElementById("owner-pin-error");
+
+      if (entered === expected) {
+        isPortalUnlocked = true;
+        pinError.classList.add("hidden");
+        closePinModal();
+        openOwnerPortal();
+      } else {
+        pinError.classList.remove("hidden");
+        document.getElementById("owner-pin-input").value = "";
+        document.getElementById("owner-pin-input").focus();
+      }
+    }
+
+    function closeOwnerPortal() {
+      isPortalUnlocked = false;
+      const backdrop = document.getElementById("owner-portal-backdrop");
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    }
+
+    function switchPortalTab(tabName) {
+      ["profile", "links", "projects", "experience", "cloud"].forEach(t => {
+        const panel = document.getElementById(`portal-tab-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.classList.add("border-purpleAccent", "text-[#C084FC]");
+          btn.classList.remove("border-transparent", "text-plumMuted");
+        } else {
+          panel.classList.add("hidden");
+          btn.classList.remove("border-purpleAccent", "text-[#C084FC]");
+          btn.classList.add("border-transparent", "text-plumMuted");
+        }
+      });
+    }
+
+    function populatePortalFields() {
+      document.getElementById("field-name").value = portfolioData.name;
+      document.getElementById("field-location").value = portfolioData.location;
+      document.getElementById("field-role").value = portfolioData.role;
+      document.getElementById("field-status").value = portfolioData.status;
+      document.getElementById("field-bio").value = portfolioData.bio;
+      document.getElementById("field-focus").value = portfolioData.focus;
+
+      document.getElementById("field-show-profile").checked = Boolean(portfolioData.showProfile);
+      document.getElementById("field-show-profile-label").textContent = portfolioData.showProfile ? "Show Profile" : "Hide Profile";
+      document.getElementById("field-profile-url").value = (portfolioData.profilePhoto && !portfolioData.profilePhoto.startsWith("data:")) ? portfolioData.profilePhoto : "";
+
+      const removeBtn = document.getElementById("btn-remove-photo");
+      if (removeBtn) {
+        removeBtn.classList.toggle("hidden", !portfolioData.profilePhoto);
+      }
+
+      if (portfolioData.showProfile && portfolioData.profilePhoto) {
+        loadImageIntoCropper(portfolioData.profilePhoto);
+      } else {
+        document.getElementById("portal-cropper-box").classList.add("hidden");
+      }
+
+      document.getElementById("field-sprinkles-enabled").checked = portfolioData.sprinkleSettings.enabled !== false;
+      document.getElementById("field-butterfly-enabled").checked = portfolioData.butterflyEnabled !== false;
+      document.getElementById("field-theme").value = portfolioData.theme || "dark-violet";
+      document.getElementById("field-owner-pin").value = portfolioData.ownerPin || "7320";
+
+      document.getElementById("field-cloud-url").value = portfolioData.cloudDbUrl || "";
+      updateCloudBadge(Boolean(portfolioData.cloudDbUrl));
+
+      document.getElementById("field-email").value = portfolioData.email;
+      document.getElementById("field-resume-link").value = portfolioData.links.resume || "";
+      document.getElementById("field-linkedin").value = portfolioData.links.linkedin || "";
+      document.getElementById("field-github").value = portfolioData.links.github || "";
+      document.getElementById("field-portfolio-social").value = portfolioData.links.other || "";
+
+      document.getElementById("field-skills").value = portfolioData.skills.join(", ");
+
+      renderPortalProjectsEditor();
+      renderPortalTimelineEditor();
+    }
+
+    function liveUpdateField(key, value) {
+      portfolioData[key] = value;
+      persistData();
+      renderPortfolio();
+    }
+
+    function liveUpdateSprinkleSetting(key, value) {
+      portfolioData.sprinkleSettings[key] = value;
+      persistData();
+    }
+
+    function liveUpdateButterflySetting(enabled) {
+      portfolioData.butterflyEnabled = enabled;
+      persistData();
+    }
+
+    function liveUpdateProfileVisibility(show) {
+      portfolioData.showProfile = show;
+      document.getElementById("field-show-profile-label").textContent = show ? "Show Profile" : "Hide Profile";
+      if (!show) {
+        document.getElementById("portal-cropper-box").classList.add("hidden");
+      } else if (portfolioData.profilePhoto) {
+        loadImageIntoCropper(portfolioData.profilePhoto);
+      } else {
+        showToast("Upload a photo or paste an image link to display it");
+      }
+      persistData();
+      renderPortfolio();
+    }
+
+    function removeProfilePhoto() {
+      portfolioData.profilePhoto = "";
+      portfolioData.showProfile = false;
+      document.getElementById("field-show-profile").checked = false;
+      document.getElementById("field-show-profile-label").textContent = "Hide Profile";
+      document.getElementById("field-profile-url").value = "";
+      const fileInput = document.getElementById("field-photo-file");
+      if (fileInput) fileInput.value = "";
+      const removeBtn = document.getElementById("btn-remove-photo");
+      if (removeBtn) removeBtn.classList.add("hidden");
+      document.getElementById("portal-cropper-box").classList.add("hidden");
+      cropperState.img = null;
+      persistData();
+      renderPortfolio();
+      showToast("Profile photo removed");
+    }
+
+    function liveUpdateProfilePhoto(url) {
+      portfolioData.profilePhoto = (url || "").trim();
+      const removeBtn = document.getElementById("btn-remove-photo");
+      if (removeBtn) removeBtn.classList.toggle("hidden", !portfolioData.profilePhoto);
+      if (portfolioData.profilePhoto && !portfolioData.showProfile) {
+        portfolioData.showProfile = true;
+        document.getElementById("field-show-profile").checked = true;
+        document.getElementById("field-show-profile-label").textContent = "Show Profile";
+      }
+      if (portfolioData.showProfile && portfolioData.profilePhoto) {
+        loadImageIntoCropper(portfolioData.profilePhoto);
+      } else {
+        document.getElementById("portal-cropper-box").classList.add("hidden");
+      }
+      persistData();
+      renderPortfolio();
+    }
+
+    /* =========================================================================
+       4B. INTERACTIVE 1:1 SQUARE PHOTO CROPPER & SAMPLE PREVIEW
+       ========================================================================= */
+    const cropperState = {
+      img: null,
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      dragging: false,
+      dragStartX: 0,
+      dragStartY: 0
+    };
+
+    function loadImageIntoCropper(src) {
+      const box = document.getElementById("portal-cropper-box");
+      if (!box || !src) return;
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function() {
+        cropperState.img = img;
+        cropperState.zoom = 1;
+        cropperState.offsetX = 0;
+        cropperState.offsetY = 0;
+        document.getElementById("crop-zoom-slider").value = "1";
+        document.getElementById("crop-x-slider").value = "0";
+        document.getElementById("crop-y-slider").value = "0";
+        document.getElementById("crop-zoom-val").textContent = "1.0x";
+        box.classList.remove("hidden");
+        drawCropPreview();
+      };
+      img.onerror = function() {
+        box.classList.add("hidden");
+      };
+      img.src = src;
+    }
+
+    function updateCropTransform() {
+      cropperState.zoom = parseFloat(document.getElementById("crop-zoom-slider").value) || 1;
+      cropperState.offsetX = parseFloat(document.getElementById("crop-x-slider").value) || 0;
+      cropperState.offsetY = parseFloat(document.getElementById("crop-y-slider").value) || 0;
+      document.getElementById("crop-zoom-val").textContent = `${cropperState.zoom.toFixed(1)}x`;
+      drawCropPreview();
+    }
+
+    function resetCropTransform() {
+      cropperState.zoom = 1;
+      cropperState.offsetX = 0;
+      cropperState.offsetY = 0;
+      document.getElementById("crop-zoom-slider").value = "1";
+      document.getElementById("crop-x-slider").value = "0";
+      document.getElementById("crop-y-slider").value = "0";
+      document.getElementById("crop-zoom-val").textContent = "1.0x";
+      drawCropPreview();
+    }
+
+    function renderCroppedSquareToCanvas(targetCanvas) {
+      if (!cropperState.img || !targetCanvas) return;
+      const ctx = targetCanvas.getContext("2d");
+      const size = targetCanvas.width;
+      const img = cropperState.img;
+
+      ctx.clearRect(0, 0, size, size);
+      const baseScale = Math.max(size / img.width, size / img.height);
+      const scale = baseScale * cropperState.zoom;
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+
+      const ratio = size / 220;
+      const drawX = (size - drawW) / 2 + cropperState.offsetX * ratio;
+      const drawY = (size - drawH) / 2 + cropperState.offsetY * ratio;
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, drawX, drawY, drawW, drawH);
+    }
+
+    function drawCropPreview() {
+      const previewCanvas = document.getElementById("crop-preview-canvas");
+      renderCroppedSquareToCanvas(previewCanvas);
+    }
+
+    function applyAndSaveSquareCrop() {
+      if (!cropperState.img) return;
+      try {
+        const exportCanvas = document.createElement("canvas");
+        exportCanvas.width = 480;
+        exportCanvas.height = 480;
+        renderCroppedSquareToCanvas(exportCanvas);
+        const croppedDataUrl = exportCanvas.toDataURL("image/jpeg", 0.85);
+
+        portfolioData.profilePhoto = croppedDataUrl;
+        portfolioData.showProfile = true;
+        document.getElementById("field-show-profile").checked = true;
+        document.getElementById("field-show-profile-label").textContent = "Show Profile";
+        document.getElementById("field-profile-url").value = "";
+        persistData();
+        renderPortfolio();
+        loadImageIntoCropper(croppedDataUrl);
+        showToast("Square-cropped photo saved to portfolio!");
+      } catch (err) {
+        showToast("Could not crop external URL due to browser CORS. Upload the file directly to crop!");
+      }
+    }
+
+    function initCropStageDrag() {
+      const stage = document.getElementById("crop-stage");
+      if (!stage) return;
+
+      const onDown = (clientX, clientY) => {
+        cropperState.dragging = true;
+        cropperState.dragStartX = clientX - cropperState.offsetX;
+        cropperState.dragStartY = clientY - cropperState.offsetY;
+      };
+      const onMove = (clientX, clientY) => {
+        if (!cropperState.dragging) return;
+        const nx = Math.max(-150, Math.min(150, Math.round(clientX - cropperState.dragStartX)));
+        const ny = Math.max(-150, Math.min(150, Math.round(clientY - cropperState.dragStartY)));
+        cropperState.offsetX = nx;
+        cropperState.offsetY = ny;
+        document.getElementById("crop-x-slider").value = String(nx);
+        document.getElementById("crop-y-slider").value = String(ny);
+        drawCropPreview();
+      };
+      const onUp = () => {
+        cropperState.dragging = false;
+      };
+
+      stage.addEventListener("mousedown", (e) => onDown(e.clientX, e.clientY));
+      window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+      window.addEventListener("mouseup", onUp);
+
+      stage.addEventListener("touchstart", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          onDown(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      stage.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches.length > 0) {
+          onMove(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      stage.addEventListener("touchend", onUp);
+    }
+
+    function handleProfilePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        portfolioData.profilePhoto = e.target.result;
+        portfolioData.showProfile = true;
+        document.getElementById("field-show-profile").checked = true;
+        document.getElementById("field-show-profile-label").textContent = "Show Profile";
+        document.getElementById("field-profile-url").value = "";
+        const removeBtn = document.getElementById("btn-remove-photo");
+        if (removeBtn) removeBtn.classList.remove("hidden");
+        persistData();
+        renderPortfolio();
+        loadImageIntoCropper(e.target.result);
+        showToast("Photo loaded! Adjust & click 'Apply & Save Square Crop'");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function liveUpdateTheme(value) {
+      portfolioData.theme = value;
+      persistData();
+      renderPortfolio();
+    }
+
+    function liveUpdatePin(value) {
+      const cleanPin = String(value || "").replace(/\D/g, "").slice(0, 4);
+      document.getElementById("field-owner-pin").value = cleanPin;
+      if (cleanPin.length === 4) {
+        portfolioData.ownerPin = cleanPin;
+        persistData();
+      }
+    }
+
+    function liveUpdateLink(linkKey, value) {
+      portfolioData.links[linkKey] = value;
+      persistData();
+      renderPortfolio();
+    }
+
+    function liveUpdateSkills(rawText) {
+      portfolioData.skills = rawText
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+      persistData();
+      renderPortfolio();
+    }
+
+    function renderPortalProjectsEditor() {
+      const container = document.getElementById("portal-projects-list");
+      container.innerHTML = portfolioData.projects.map((proj, idx) => `
+        <div class="p-4 rounded-2xl bg-[#1E1338] border border-lavenderBorder space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#C084FC]">Project #${idx + 1}</span>
+            ${portfolioData.projects.length > 1 ? `
+              <button onclick="removeProject(${idx})" class="text-xs text-red-400 hover:underline cursor-pointer">Remove</button>
+            ` : ""}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" value="${escapeHTML(proj.title)}" placeholder="Project Title"
+              oninput="updateProjectField(${idx}, 'title', this.value)"
+              class="w-full px-3 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent" />
+            <input type="text" value="${escapeHTML(proj.category)}" placeholder="Category (e.g. AI & Web)"
+              oninput="updateProjectField(${idx}, 'category', this.value)"
+              class="w-full px-3 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent" />
+          </div>
+          <textarea rows="2" placeholder="Project Description"
+            oninput="updateProjectField(${idx}, 'description', this.value)"
+            class="w-full px-3 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent resize-none">${escapeHTML(proj.description)}</textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" value="${escapeHTML(proj.tags)}" placeholder="Tools (comma separated)"
+              oninput="updateProjectField(${idx}, 'tags', this.value)"
+              class="w-full px-3 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent" />
+            <input type="url" value="${escapeHTML(proj.url || "")}" placeholder="Project Link (Optional)"
+              oninput="updateProjectField(${idx}, 'url', this.value)"
+              class="w-full px-3 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent" />
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateProjectField(index, field, value) {
+      portfolioData.projects[index][field] = value;
+      persistData();
+      renderPortfolio();
+    }
+
+    function addNewProject() {
+      portfolioData.projects.push({
+        title: "New Project Title",
+        category: "Web & AI",
+        description: "Describe what you built, your role, and the impact.",
+        tags: "Python, React",
+        url: ""
+      });
+      persistData();
+      renderPortalProjectsEditor();
+      renderPortfolio();
+    }
+
+    function removeProject(index) {
+      portfolioData.projects.splice(index, 1);
+      persistData();
+      renderPortalProjectsEditor();
+      renderPortfolio();
+    }
+
+    function renderPortalTimelineEditor() {
+      const container = document.getElementById("portal-timeline-list");
+      container.innerHTML = portfolioData.timeline.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-[#1E1338] border border-lavenderBorder space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#C084FC]">Entry #${idx + 1}</span>
+            ${portfolioData.timeline.length > 1 ? `
+              <button onclick="removeTimelineItem(${idx})" class="text-xs text-red-400 hover:underline cursor-pointer">Remove</button>
+            ` : ""}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" value="${escapeHTML(item.period)}" placeholder="Years (e.g. 2023 — 2025)"
+              oninput="updateTimelineField(${idx}, 'period', this.value)"
+              class="w-full px-3 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent" />
+            <input type="text" value="${escapeHTML(item.organization)}" placeholder="Company or University"
+              oninput="updateTimelineField(${idx}, 'organization', this.value)"
+              class="w-full px-3 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent" />
+          </div>
+          <input type="text" value="${escapeHTML(item.title)}" placeholder="Role or Degree Title"
+            oninput="updateTimelineField(${idx}, 'title', this.value)"
+            class="w-full px-3 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent" />
+          <textarea rows="2" placeholder="Summary of responsibilities or coursework"
+            oninput="updateTimelineField(${idx}, 'details', this.value)"
+            class="w-full px-3 py-2 rounded-xl bg-[#0E081A] text-white border border-lavenderBorder text-xs focus:outline-none focus:border-purpleAccent resize-none">${escapeHTML(item.details)}</textarea>
+        </div>
+      `).join("");
+    }
+
+    function updateTimelineField(index, field, value) {
+      portfolioData.timeline[index][field] = value;
+      persistData();
+      renderPortfolio();
+    }
+
+    function addNewTimelineItem() {
+      portfolioData.timeline.push({
+        period: "2025 — Present",
+        title: "Role or Degree Title",
+        organization: "Organization Name",
+        details: "Short description of your work or achievements."
+      });
+      persistData();
+      renderPortalTimelineEditor();
+      renderPortfolio();
+    }
+
+    function removeTimelineItem(index) {
+      portfolioData.timeline.splice(index, 1);
+      persistData();
+      renderPortalTimelineEditor();
+      renderPortfolio();
+    }
+
+    async function saveAndClosePortal() {
+      persistData();
+      renderPortfolio();
+      if (portfolioData.cloudDbUrl && portfolioData.cloudDbUrl.trim()) {
+        await pushToCloudDatabase(true);
+      } else {
+        showToast("Portfolio changes saved!");
+      }
+      closeOwnerPortal();
+    }
+
+    function resetToDefault() {
+      const keepCloudUrl = portfolioData.cloudDbUrl || "";
+      portfolioData = JSON.parse(JSON.stringify(defaultPortfolioData));
+      portfolioData.cloudDbUrl = keepCloudUrl;
+      persistData();
+      populatePortalFields();
+      renderPortfolio();
+      showToast("Reset to default sample content");
+    }
+
+    function copyEmailAddress() {
+      const email = (portfolioData.email || "").trim() || "hello@example.com";
+      const tempInput = document.createElement("input");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Email copied to clipboard!");
+      } catch (e) {
+        showToast(email);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast-banner");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2800);
+    }
+
+    function exportPortfolioHTML() {
+      persistData();
+      const serializedState = JSON.stringify(portfolioData).replace(/</g, "\\u003c");
+      let fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      fullHTML = fullHTML.replace(
+        /let portfolioData = loadPortfolioData\(\);/,
+        `const EMBEDDED_PORTFOLIO_DATA = ${serializedState};\n    let portfolioData = Object.assign(loadPortfolioData(), EMBEDDED_PORTFOLIO_DATA);`
+      );
+
+      const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = (portfolioData.name || "portfolio").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      a.href = url;
+      a.download = `${safeName}-portfolio.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Portfolio HTML downloaded!");
+    }
+
+    function initScrollReveal() {
+      const elements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.1 });
+
+      elements.forEach(el => observer.observe(el));
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPortfolio();
+      if (portfolioData.cloudDbUrl && portfolioData.cloudDbUrl.trim()) {
+        pullFromCloudDatabase(false);
+      }
+      initScrollReveal();
+      initCropStageDrag();
+      initSprinkles();
+      bindSprinkleEvents();
+      requestAnimationFrame(animateSprinklesLoop);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          initSprinkles();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
